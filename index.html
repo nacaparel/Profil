@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Perkenalan Estetik</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      overflow-x:hidden;
+      color:white;
+      background:black;
+    }
+
+    /* VIDEO BACKGROUND */
+    .video-bg{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      z-index:-2;
+    }
+
+    /* HERO */
+    .hero{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:20px;
+    }
+
+    .hero-content{
+      backdrop-filter:blur(8px);
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.2);
+      padding:40px;
+      border-radius:25px;
+      width:100%;
+      max-width:800px;
+      box-shadow:0 10px 40px rgba(0,0,0,0.5);
+      animation:fadeIn 1.5s ease;
+    }
+
+    .hero img{
+      width:170px;
+      height:170px;
+      border-radius:50%;
+      object-fit:cover;
+      border:5px solid rgba(255,255,255,0.8);
+      margin-bottom:20px;
+      transition:0.4s;
+    }
+
+    .hero img:hover{
+      transform:scale(1.05);
+    }
+
+    .hero h1{
+      font-size:50px;
+      margin-bottom:15px;
+      letter-spacing:2px;
+    }
+
+    .hero p{
+      font-size:20px;
+      color:#ddd;
+      margin-bottom:25px;
+      line-height:1.6;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:14px 30px;
+      background:white;
+      color:black;
+      border-radius:40px;
+      text-decoration:none;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#2563eb;
+      color:white;
+      transform:translateY(-3px);
+    }
+
+    /* SECTION */
+    section{
+      max-width:1100px;
+      margin:auto;
+      padding:80px 20px;
+    }
+
+    .title{
+      text-align:center;
+      font-size:40px;
+      margin-bottom:50px;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.2);
+      border-radius:20px;
+      padding:30px;
+      backdrop-filter:blur(10px);
+      transition:0.4s;
+      box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      background:rgba(255,255,255,0.12);
+    }
+
+    .card i{
+      font-size:40px;
+      margin-bottom:20px;
+      color:#60a5fa;
+    }
+
+    .card h3{
+      margin-bottom:15px;
+      font-size:25px;
+    }
+
+    .card p{
+      color:#ddd;
+      line-height:1.7;
+    }
+
+    /* SOCIAL */
+    .social{
+      text-align:center;
+      margin-top:50px;
+    }
+
+    .social a{
+      display:inline-flex;
+      justify-content:center;
+      align-items:center;
+      width:60px;
+      height:60px;
+      margin:10px;
+      border-radius:50%;
+      background:rgba(255,255,255,0.1);
+      color:white;
+      text-decoration:none;
+      font-size:24px;
+      transition:0.4s;
+      border:1px solid rgba(255,255,255,0.2);
+    }
+
+    .social a:hover{
+      background:#2563eb;
+      transform:translateY(-5px);
+    }
+
+    footer{
+      text-align:center;
+      padding:30px 20px;
+      background:rgba(0,0,0,0.5);
+      color:#ccc;
+      margin-top:50px;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @media(max-width:700px){
+      .hero h1{
+        font-size:35px;
+      }
+
+      .hero p{
+        font-size:16px;
+      }
+
+      .title{
+        font-size:30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- VIDEO BACKGROUND -->
+  <video autoplay muted loop class="video-bg">
+    <source src="bg-login.mp4" type="video/mp4">
+  </video>
+
+  <div class="overlay"></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <img src="https://i.imgur.com/8Km9tLL.jpg" alt="Foto Profil">
+
+      <h1>Naca Parel Devi</h1>
+
+      <p>
+        Halo, saya seorang pelajar yang menyukai dunia teknologi,
+        desain, editing, dan pengembangan website modern.
+      </p>
+
+      <a href="#tentang" class="btn">Lihat Profil</a>
+    </div>
+  </section>
+
+  <!-- TENTANG -->
+  <section id="tentang">
+    <h2 class="title">Tentang Saya</h2>
+
+    <div class="cards">
+
+      <div class="card">
+        <i class="fa-solid fa-user"></i>
+        <h3>Profil</h3>
+        <p>
+          Saya suka membuat desain estetik, website modern,
+          dan belajar teknologi terbaru.
+        </p>
+      </div>
+
+      <div class="card">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <h3>Pendidikan</h3>
+        <p>
+          Sekolah di SMK jurusan Multimedia
+          membuat project digital.
+        </p>
+      </div>
+
+      <div class="card">
+        <i class="fa-solid fa-code"></i>
+        <h3>Skill</h3>
+        <p>
+          HTML, CSS, JavaScript, desain web,
+          editing video dan Desain Grafis.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- SOCIAL -->
+    <div class="social">
+      <a href="https://www.instagram.com/nacaparel0158/?hl=en"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.facebook.com/nacaparel0158"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://www.tiktok.com/@nacapareldevi4"><i class="fab fa-tiktok"></i></a>
+    </div>
+  </section>
+
+  <footer>
+    <p>Web Profil | SNBK Esport</p>
+  </footer>
+</body>
+</html>
