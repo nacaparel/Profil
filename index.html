@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Web Perkenalan Estetik</title>
+  <title>Web Profil Estetik</title>
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
@@ -43,29 +43,52 @@
     }
 
     .hero-content{
-      backdrop-filter:blur(8px);
-      background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(10px);
+      background:rgba(38, 6, 250, 0.08);
       border:1px solid rgba(255,255,255,0.2);
       padding:40px;
-      border-radius:25px;
+      border-radius:30px;
       width:100%;
-      max-width:800px;
-      box-shadow:0 10px 40px rgba(0,0,0,0.5);
+      max-width:850px;
+      box-shadow:0 10px 40px rgba(20, 1, 122, 0.5);
       animation:fadeIn 1.5s ease;
     }
 
-    .hero img{
-      width:170px;
-      height:170px;
+    /* FOTO PROFILE */
+    .profile-frame{
+      width:190px;
+      height:190px;
+      margin:auto;
       border-radius:50%;
-      object-fit:cover;
-      border:5px solid rgba(255,255,255,0.8);
-      margin-bottom:20px;
+      padding:6px;
+      background:linear-gradient(
+        45deg,
+        #00f0ff,
+        #2563eb,
+        #7c3aed,
+        #00f0ff
+      );
+      background-size:400% 400%;
+      animation:glow 6s linear infinite;
+      box-shadow:
+        0 0 20px #2563eb,
+        0 0 40px #2563eb;
+      cursor:pointer;
+      margin-bottom:25px;
       transition:0.4s;
     }
 
-    .hero img:hover{
+    .profile-frame:hover{
       transform:scale(1.05);
+    }
+
+    .profile-frame img{
+      width:100%;
+      height:100%;
+      border-radius:50%;
+      object-fit:cover;
+      display:block;
+      border:4px solid rgba(255,255,255,0.7);
     }
 
     .hero h1{
@@ -78,24 +101,7 @@
       font-size:20px;
       color:#ddd;
       margin-bottom:25px;
-      line-height:1.6;
-    }
-
-    .btn{
-      display:inline-block;
-      padding:14px 30px;
-      background:white;
-      color:black;
-      border-radius:40px;
-      text-decoration:none;
-      font-weight:bold;
-      transition:0.3s;
-    }
-
-    .btn:hover{
-      background:#2563eb;
-      color:white;
-      transform:translateY(-3px);
+      line-height:1.7;
     }
 
     /* SECTION */
@@ -118,13 +124,13 @@
     }
 
     .card{
-      background:rgba(255,255,255,0.08);
-      border:1px solid rgba(255,255,255,0.2);
+      background:rgba(17, 0, 255, 0.08);
+      border:1px solid rgba(255, 255, 255, 0.2);
       border-radius:20px;
       padding:30px;
       backdrop-filter:blur(10px);
       transition:0.4s;
-      box-shadow:0 10px 25px rgba(0,0,0,0.3);
+      box-shadow:0 10px 25px rgba(0, 13, 157, 0.3);
     }
 
     .card:hover{
@@ -162,7 +168,7 @@
       height:60px;
       margin:10px;
       border-radius:50%;
-      background:rgba(255,255,255,0.1);
+      background:rgba(0, 4, 227, 0.1);
       color:white;
       text-decoration:none;
       font-size:24px;
@@ -183,6 +189,46 @@
       margin-top:50px;
     }
 
+    /* FOTO FULL SCREEN */
+    .foto-modal{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:rgba(0,0,0,0.95);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      opacity:0;
+      visibility:hidden;
+      transition:0.4s;
+      z-index:9999;
+    }
+
+    .foto-modal.active{
+      opacity:1;
+      visibility:visible;
+    }
+
+    .foto-modal img{
+      max-width:90%;
+      max-height:90%;
+      border-radius:20px;
+      animation:zoomFoto 0.4s ease;
+      box-shadow:0 0 40px rgba(255,255,255,0.2);
+    }
+
+    .close-btn{
+      position:absolute;
+      top:20px;
+      right:30px;
+      font-size:50px;
+      color:white;
+      cursor:pointer;
+    }
+
+    /* ANIMASI */
     @keyframes fadeIn{
       from{
         opacity:0;
@@ -194,7 +240,31 @@
       }
     }
 
+    @keyframes glow{
+      0%{
+        background-position:0% 50%;
+      }
+      50%{
+        background-position:100% 50%;
+      }
+      100%{
+        background-position:0% 50%;
+      }
+    }
+
+    @keyframes zoomFoto{
+      from{
+        transform:scale(0.7);
+        opacity:0;
+      }
+      to{
+        transform:scale(1);
+        opacity:1;
+      }
+    }
+
     @media(max-width:700px){
+
       .hero h1{
         font-size:35px;
       }
@@ -206,6 +276,12 @@
       .title{
         font-size:30px;
       }
+
+      .profile-frame{
+        width:160px;
+        height:160px;
+      }
+
     }
   </style>
 </head>
@@ -220,8 +296,19 @@
 
   <!-- HERO -->
   <section class="hero">
+
     <div class="hero-content">
-      <img src="https://i.imgur.com/8Km9tLL.jpg" alt="Foto Profil">
+
+      <!-- FOTO PROFIL -->
+      <div class="profile-frame"
+      onclick="openFoto()">
+
+        <!-- GANTI FOTO DI SINI -->
+        <img id="previewFoto"
+        src="IMG-20231017-WA0090.jpg"
+        alt="Foto Profil">
+
+      </div>
 
       <h1>Naca Parel Devi</h1>
 
@@ -230,12 +317,12 @@
         desain, editing, dan pengembangan website modern.
       </p>
 
-      <a href="#tentang" class="btn">Lihat Profil</a>
     </div>
   </section>
 
   <!-- TENTANG -->
   <section id="tentang">
+
     <h2 class="title">Tentang Saya</h2>
 
     <div class="cards">
@@ -244,8 +331,8 @@
         <i class="fa-solid fa-user"></i>
         <h3>Profil</h3>
         <p>
-          Saya suka membuat desain estetik, website modern,
-          dan belajar teknologi terbaru.
+          Saya suka membuat desain estetik,
+          website modern, dan belajar teknologi terbaru.
         </p>
       </div>
 
@@ -254,7 +341,7 @@
         <h3>Pendidikan</h3>
         <p>
           Sekolah di SMK jurusan Multimedia
-          membuat project digital.
+          dan membuat project digital kreatif.
         </p>
       </div>
 
@@ -262,23 +349,87 @@
         <i class="fa-solid fa-code"></i>
         <h3>Skill</h3>
         <p>
-          HTML, CSS, JavaScript, desain web,
-          editing video dan Desain Grafis.
+          HTML, CSS, JavaScript,
+          desain web, editing video dan desain grafis.
         </p>
       </div>
 
     </div>
 
-    <!-- SOCIAL -->
+    <!-- SOSIAL MEDIA -->
     <div class="social">
-      <a href="https://www.instagram.com/nacaparel0158/?hl=en"><i class="fab fa-instagram"></i></a>
-      <a href="https://www.facebook.com/nacaparel0158"><i class="fab fa-facebook-f"></i></a>
-      <a href="https://www.tiktok.com/@nacapareldevi4"><i class="fab fa-tiktok"></i></a>
+
+      <a href="https://www.instagram.com/nacaparel0158/?hl=en" target="_blank">
+        <i class="fab fa-instagram"></i>
+      </a>
+
+      <a href="https://www.facebook.com/nacaparel0158" target="_blank">
+        <i class="fab fa-facebook-f"></i>
+      </a>
+
+      <a href="https://www.tiktok.com/@nacapareldevi4" target="_blank">
+        <i class="fab fa-tiktok"></i>
+      </a>
+
     </div>
+
   </section>
 
   <footer>
     <p>Web Profil | SNBK Esport</p>
   </footer>
+
+  <!-- MODAL FOTO FULL -->
+  <div class="foto-modal" id="fotoModal">
+
+    <span class="close-btn" onclick="closeFoto()">
+      &times;
+    </span>
+
+    <img id="fotoFull"
+    src="https://i.imgur.com/8Km9tLL.jpg">
+
+  </div>
+
+  <!-- SCRIPT -->
+  <script>
+
+    const previewFoto =
+    document.getElementById('previewFoto');
+
+    const fotoFull =
+    document.getElementById('fotoFull');
+
+    const fotoModal =
+    document.getElementById('fotoModal');
+
+    /* BUKA FOTO FULL */
+    function openFoto(){
+
+      fotoFull.src = previewFoto.src;
+      fotoModal.classList.add('active');
+
+    }
+
+    /* TUTUP FOTO */
+    function closeFoto(){
+
+      fotoModal.classList.remove('active');
+
+    }
+
+    /* KLIK AREA GELAP TUTUP */
+    fotoModal.addEventListener('click', function(e){
+
+      if(e.target === fotoModal){
+
+        closeFoto();
+
+      }
+
+    });
+
+  </script>
+
 </body>
 </html>
